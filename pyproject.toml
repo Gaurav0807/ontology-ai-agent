@@ -1,0 +1,13 @@
+[project]
+name = "pet-agent"
+version = "0.1.0"
+description = "Pet Management AI Agent with AWS Bedrock and Ontology"
+requires-python = ">=3.9"
+
+dependencies = [
+    "boto3>=1.26.0",
+    "langchain-aws>=0.1.0",
+    "langgraph>=0.6.11",
+    "rdflib>=7.0.0",
+]
+

@@ -1,0 +1,200 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+@prefix ex: <http://example.com/company#> . #your custom namespaces
+
+#################################################################
+# ONTOLOGY
+#################################################################
+
+ex:CompanyOntology rdf:type owl:Ontology ;
+    rdfs:label "Company Ontology" ;
+    skos:definition "Simple company ontology for AI Agent demonstration" . 
+
+#################################################################
+# CLASSES
+#################################################################
+
+
+ex:Employee rdf:type owl:Class ;
+    rdfs:label "Employee" ;
+    skos:defination "Person working in company" .
+
+ex:Manager rdf:type owl:Class ;
+    rdfs:subClassOf ex:Employee ;
+    rdfs:label "Manager" ;
+    skos:defination "Employee who manages other employees" .
+
+ex:Department rdf:type owl:Class ;
+    rdfs:label "Department" ;
+    skos:defination "Business department within the company" .
+
+#################################################################
+# OBJECT PROPERTIES
+#################################################################
+
+ex:reportsTo rdf:type owl:ObjectProperty ;
+    rdfs:label "reports to" ;
+    rdfs:domain ex:Employee ; #Property belong to Employee objects ,What type of object/value is allowed on the right side of a property.
+    rdfs:range ex:Employee ;
+    skos:definition "Employee reporting hierarchy" .
+
+ex:belongsTo rdf:type owl:ObjectProperty ;
+    rdfs:label "belongs to department" ;
+    rdfs:domain ex:Employee ;
+    rdfs:range ex:Department .
+
+#################################################################
+# DATATYPE PROPERTIES
+#################################################################
+
+ex:employeeId rdf:type owl:DatatypeProperty ;
+    rdfs:label "employee id" ;
+    rdfs:domain ex:Employee ;
+    rdfs:range xsd:string .
+
+ex:employeeName rdf:type owl:DatatypeProperty ;
+    rdfs:label "employee name" ;
+    rdfs:domain ex:Employee ;
+    rdfs:range xsd:string .
+
+ex:email rdf:type owl:DatatypeProperty ;
+    rdfs:label "email" ;
+    rdfs:domain ex:Employee ;
+    rdfs:range xsd:string .
+
+#################################################################
+# DEPARTMENTS
+#################################################################
+
+ex:Engineering rdf:type ex:Department ;
+    rdfs:label "Engineering" .
+
+ex:DataEngineering rdf:type ex:Department ;
+    rdfs:label "Data Engineering" .
+
+ex:HR rdf:type ex:Department ;
+    rdfs:label "Human Resources" .
+
+
+#################################################################
+# MANAGERS
+#################################################################
+
+ex:Priya rdf:type ex:Manager ;
+    ex:employeeId "M100" ;
+    ex:employeeName "Priya Sharma" ;
+    ex:email "priya@company.com" ;
+    ex:belongsTo ex:Engineering .
+
+ex:Raj rdf:type ex:Manager ;
+    ex:employeeId "M101" ;
+    ex:employeeName "Raj Gupta" ;
+    ex:email "raj@company.com" ;
+    ex:belongsTo ex:Engineering ;
+    ex:reportsTo ex:Priya .
+
+#################################################################
+# EMPLOYEES
+#################################################################
+
+ex:Amit rdf:type ex:Employee ;
+    ex:employeeId "E1001" ;
+    ex:employeeName "Amit Kumar" ;
+    ex:email "amit@company.com" ;
+    ex:belongsTo ex:DataEngineering ;
+    ex:reportsTo ex:Raj .
+
+ex:Neha rdf:type ex:Employee ;
+    ex:employeeId "E1002" ;
+    ex:employeeName "Neha Singh" ;
+    ex:email "neha@company.com" ;
+    ex:belongsTo ex:DataEngineering ;
+    ex:reportsTo ex:Raj .
+
+ex:Rohit rdf:type ex:Employee ;
+    ex:employeeId "E1003" ;
+    ex:employeeName "Rohit Verma" ;
+    ex:email "rohit@company.com" ;
+    ex:belongsTo ex:Engineering ;
+    ex:reportsTo ex:Priya .
+
+
+# Business Metrics Abbreviation Expansion
+
+ex:BusinessMetric rdf:type owl:Class ;
+    rdfs:label "Business Metrics" ;
+    skos:defination "Businees KPI or metrics" .
+
+ex:ARR rdf:type ex:BusinessMetric ;
+    rdfs:label "ARR" ;
+    skos:preLabel "Annual Recurring Revenue" ;
+    skos:defination "Total annual recurring subscription revenue" .
+
+ex:Churn rdf:type ex:BusinessMetric ;
+    rdfs:label "Churn" ;
+    skos:prefLabel "Customer Churn" ;
+    skos:definition "Customer who stops using or paying for a product or service" .
+
+ex:SPAY rdf:type ex:BusinessMetric ;
+    rdfs:label "Salary Pasy" ;
+    skos:prefLabel "Employee Salary" ;
+    skos:definition "Salary Payed to all employee in year" .
+
+# Tool Understand
+
+ex:Tool rdf:type owl:Class ;
+    rdfs:label "Tool" .
+
+ex:managedBy rdf:type owl:ObjectProperty ;
+    rdfs:domain ex:BusinessMetric ; #What type of object/value is allowed on the right side of a property.
+    rdfs:range ex:Tool . #BusinessMetric  ---- managedBy ----> Tool
+
+ex:DatabricksTool rdf:type ex:Tool .
+
+ex:HRTool rdf:type ex:Tool .
+
+ex:SPAY ex:managedBy ex:HRTool .
+
+ex:ARR ex:managedBy ex:DatabricksTool .
+
+#Which tool should calculate SPAY?
+
+#dataengineer concerpt
+
+ex:KafkaTopic rdf:type owl:Class .
+
+ex:SnowflakeTable rdf:type owl:Class .
+
+ex:dbtModel rdf:type owl:Class .
+
+ex:Dashboard rdf:type owl:Class .
+
+#Relationships
+ex:feeds rdf:type owl:ObjectProperty .
+
+ex:creates rdf:type owl:ObjectProperty .
+
+ex:ownedBy rdf:type owl:ObjectProperty .
+
+#instances
+ex:RevenueTopic rdf:type ex:KafkaTopic .
+
+ex:RevenueFactTable rdf:type ex:SnowflakeTable .
+
+ex:RevenueModel rdf:type ex:dbtModel .
+
+ex:RevenueDashboard rdf:type ex:Dashboard .
+
+#Connect
+ex:RevenueTopic ex:feeds ex:RevenueFactTable .
+
+ex:RevenueFactTable ex:feeds ex:RevenueModel .
+
+ex:RevenueModel ex:creates ex:RevenueDashboard .
+
+# which kafka topics feeds revenue dashboards ?
+
